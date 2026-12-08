@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { projects } from '../../../lib/projects'
-import { SignHeader, Bullet } from '../../../components/Station'
+import { Bullet } from '../../../components/Station'
+import { ScrollHero, ExpandPanel } from '../../../components/ScrollStory'
 
 export function generateStaticParams() {
   return projects.map(p => ({ slug: p.slug }))
@@ -23,7 +24,7 @@ export default async function CasePage({ params }) {
 
   return (
     <article style={{ '--line': p.line }}>
-      <SignHeader
+      <ScrollHero
         where={['Stop ' + String(i + 1).padStart(2, '0'), p.org, p.year].filter(Boolean).join(' · ')}
         title={p.title}
         bullet={p.bullet}
@@ -35,6 +36,7 @@ export default async function CasePage({ params }) {
         ]}
       />
 
+      <ExpandPanel>
       <section className="case-body">
         <div className="wrap case-grid">
           <div>
@@ -52,6 +54,7 @@ export default async function CasePage({ params }) {
           </div>
         </div>
       </section>
+      </ExpandPanel>
 
       {p.brochure && (
         <section id="brochure" className="brochure">

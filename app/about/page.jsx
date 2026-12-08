@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { SignHeader, Bullet, Poster } from '../../components/Station'
+import { Bullet, Poster } from '../../components/Station'
+import { ScrollHero, ExpandPanel } from '../../components/ScrollStory'
 import Reveal from '../../components/Reveal'
 
 export const metadata = { title: 'About — Sherina Zheng' }
@@ -28,7 +29,7 @@ export default function AboutPage() {
   const gradient = `linear-gradient(180deg, ${timeline.map((t, i) => `${t.color} ${(i / timeline.length) * 100}% ${((i + 1) / timeline.length) * 100}%`).join(', ')})`
   return (
     <>
-      <SignHeader
+      <ScrollHero
         where="About · Queens, New York"
         title="The person behind the work"
         bullet="S"
@@ -37,8 +38,10 @@ export default function AboutPage() {
           { letter: 'D', color: '#00933C', label: 'Data' },
           { letter: '3', color: '#0039A6', label: 'EN · 中文 · 粵語' },
         ]}
+        footnote="We All Deserve to Ride Home Safe."
       />
 
+      <ExpandPanel>
       <section className="about-intro">
         <Reveal className="wrap about-grid">
           <div className="rv" style={{ '--i': 0 }}><Poster caption="Platform poster" /></div>
@@ -50,6 +53,7 @@ export default function AboutPage() {
           </div>
         </Reveal>
       </section>
+      </ExpandPanel>
 
       <section className="journey">
         <div className="wrap">

@@ -144,3 +144,28 @@ body { background: var(--tile); color: var(--ink); font-family: var(--sans); }
 /* board rows that also arrive on scroll keep their hover springs undelayed */
 .reveal .board-row.rv { transition: opacity .5s ease, transform .8s var(--spring), background .3s ease, padding .45s var(--spring);
   transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s; }
+
+/* ─────────────────────────────────────────────────────────────
+   Scroll story (components/ScrollStory.jsx): pinned zooming title,
+   emerging lede, expanding content panel.
+   ───────────────────────────────────────────────────────────── */
+.ss-hero { position: relative; height: 210vh; background: var(--black); color: #fff; }
+.ss-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; padding: 64px var(--pad) 0; }
+.ss-where { position: absolute; top: calc(64px + 28px); left: var(--pad); font: 500 15px var(--sans); color: #cfcfcf; }
+.ss-title { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2vw, 28px); max-width: 100%; will-change: transform, opacity, filter; }
+.ss-title h1 { font: 900 clamp(56px, 10.5vw, 168px)/.9 var(--sans); letter-spacing: -.05em; text-wrap: balance; max-width: 9em; }
+.ss-next { grid-area: 1 / 1; text-align: center; width: min(1100px, 100%); pointer-events: none; }
+.ss-lede { font: 800 clamp(26px, 3.4vw, 50px)/1.15 var(--sans); letter-spacing: -.035em; max-width: 18em; margin: 0 auto; }
+.ss-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; margin-top: 36px; font: 800 clamp(17px, 1.6vw, 22px) var(--sans); }
+.ss-tags > span { display: inline-flex; align-items: center; gap: 10px; }
+.ss-break { flex-basis: 100%; height: 0; }
+.ss-note { margin-top: clamp(40px, 7vh, 72px); font: 900 clamp(34px, 4.6vw, 72px)/1.02 var(--sans); letter-spacing: -.045em; }
+.ss-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font: 800 13px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #bdbdbd; }
+.ss-stage { background: var(--black); }
+.ss-panel { background: var(--tile); color: var(--ink); transform-origin: 50% 0; will-change: transform; overflow: hidden; }
+@media (max-width: 900px) { .ss-hero { height: 180vh; } .ss-title h1 { font-size: clamp(44px, 13vw, 96px); } }
+@media (max-width: 720px) { .ss-title { flex-direction: column; } .ss-title h1 { text-align: center; } }
+.ss-hero.ss-static { height: auto; }
+.ss-static .ss-sticky { position: relative; height: auto; min-height: 70svh; gap: 32px; padding-bottom: 56px; }
+.ss-static .ss-title, .ss-static .ss-next { grid-area: auto; }
+.ss-static .ss-cue { display: none; }

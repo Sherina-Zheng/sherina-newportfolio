@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { projects } from '../../lib/projects'
-import { SignHeader, Bullet } from '../../components/Station'
+import { Bullet } from '../../components/Station'
+import { ScrollHero, ExpandPanel } from '../../components/ScrollStory'
 import Reveal from '../../components/Reveal'
 
 export const metadata = { title: 'Line map — Sherina Zheng' }
@@ -12,14 +13,16 @@ export default function WorkPage() {
 
   return (
     <>
-      <SignHeader
+      <ScrollHero
         where="Work · every stop so far"
         title="Line map"
         bullet="S"
         lede="Products I’ve owned, operated and designed, from manufacturing software to payments. Pick a stop to get off and look around."
         tags={projects.map(p => ({ letter: p.bullet, color: p.line, label: p.title }))}
+        breakAfter={3}
       />
 
+      <ExpandPanel>
       <section className="strip-sec">
         <div className="wrap">
           <Reveal className="strip" style={{ '--n': projects.length }}>
@@ -43,6 +46,7 @@ export default function WorkPage() {
           <p className="strip-note">Direction of travel: newest stop first. CognitMES is in progress; the others have shipped.</p>
         </div>
       </section>
+      </ExpandPanel>
 
       <section className="dark-band">
         <div className="wrap work-cta">
