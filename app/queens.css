@@ -8,6 +8,7 @@
   --tile: #F3F1EA;
   --ink: #0F0F0F;
   --purple: #B933AD;
+  --me: #B933AD;          /* Sherina's own S bullet */
   --blue: #0039A6;
   --green: #00933C;
   --yellow: #FCCC0A;
@@ -169,3 +170,6 @@ body { background: var(--tile); color: var(--ink); font-family: var(--sans); }
 .ss-static .ss-sticky { position: relative; height: auto; min-height: 70svh; gap: 32px; padding-bottom: 56px; }
 .ss-static .ss-title, .ss-static .ss-next { grid-area: auto; }
 .ss-static .ss-cue { display: none; }
+/* trademark mark: small and raised */
+.me-bul { background: url(/me.jpg) center / cover no-repeat !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.85); }
+.tm { font-size: .32em; vertical-align: .95em; margin-left: .04em; letter-spacing: 0; font-weight: 800; }

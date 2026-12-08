@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { tm } from '../../lib/tm'
 import { Bullet, Poster } from '../../components/Station'
 import { ScrollHero, ExpandPanel } from '../../components/ScrollStory'
 import Reveal from '../../components/Reveal'
@@ -11,12 +12,13 @@ const skills = [
   { letter: 'T', color: '#00933C', cat: 'Tools',     items: 'Notion · Jira · Figma · FigJam · Supabase' },
   { letter: 'A', color: '#0039A6', cat: 'Technical', items: 'Data analytics · SQL · React / Next.js · Python (basics) · A/B testing' },
   { letter: 'L', color: '#A7A9AC', cat: 'Languages', items: 'English · 中文 · 粵語' },
+  { letter: 'H', color: '#6CBE45', cat: 'Hobbies',   items: 'Hiking · Swimming · Surfing · Tennis · Sci-fi movies · R&B · Jazz' },
 ]
 
 // Journey runs newest first, like reading a line from the current stop back.
 const timeline = [
-  { year: 'Now',  color: '#FCCC0A', title: 'Product Owner — CognitMES', org: 'Ranial Systems · Long Island City',
-    desc: 'Own CognitMES, a manufacturing execution system heading toward pilot: setting feature priorities with the dev team, running the weekly product sync, and writing the manual and onboarding materials.' },
+  { year: 'Now',  color: '#FCCC0A', title: 'Product Owner — CognitMES™', org: 'Ranial Systems · Long Island City',
+    desc: 'Own CognitMES™, a manufacturing execution system heading toward pilot: setting feature priorities with the dev team, running the weekly product sync, and writing the manual and onboarding materials.' },
   { year: '2025', color: '#0039A6', title: 'Product Operations Manager', org: 'CodePay',
     desc: 'Ran merchant onboarding, payment terminal logistics and bilingual partner communications for a B2B payments business.' },
   { year: '2024', color: '#808183', title: 'ISO Boarding Associate', org: 'Financial Technology',
@@ -69,7 +71,7 @@ export default function AboutPage() {
                   {i === 0 && <span className="here">You are here</span>}
                 </div>
                 <div className="journey-card">
-                  <h3 className="journey-title">{t.title}</h3>
+                  <h3 className="journey-title">{tm(t.title)}</h3>
                   <p className="journey-desc">{t.desc}</p>
                 </div>
               </div>

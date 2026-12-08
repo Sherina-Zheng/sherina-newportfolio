@@ -78,7 +78,7 @@ export default function ContactPage() {
           <p className="ct-where">Contact · Long Island City, Queens</p>
 
           <motion.div className="ct-title" style={{ scale: titleScale, opacity: titleOpacity, filter: titleBlur }}>
-            <Bullet letter="S" color="#B933AD" size="xl" />
+            <Bullet letter="S" color="var(--me)" size="xl" />
             <h1>Let&rsquo;s talk.</h1>
           </motion.div>
 

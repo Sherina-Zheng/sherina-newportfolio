@@ -1,4 +1,5 @@
 'use client'
+import { tm } from '../lib/tm'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { motion, useScroll, useTransform, useReducedMotion, useMotionValueEvent } from 'framer-motion'
@@ -58,7 +59,7 @@ function StationSign() {
           </div>
         </div>
       </nav>
-      <motion.span className="sign-bullet" style={{ top: bulTop, left: pad, width: bulStart, height: bulStart, fontSize: bulStart * 0.62, scale: bulScale, y: bulY }}>S</motion.span>
+      <motion.span className="sign-bullet me-bul" role="img" aria-label="Sherina's cat" style={{ top: bulTop, left: pad, width: bulStart, height: bulStart, scale: bulScale, y: bulY }} />
       <motion.h1 className="sign-name" style={{ top: nameTop, left: nameLeft, fontSize: nameSize, scale: nameScale, x: nameX, y: nameY }}>
         <a href="#top" aria-label="Sherina Zheng, back to top">Sherina{mobile ? <br /> : ' '}Zheng</a>
       </motion.h1>
@@ -88,7 +89,7 @@ function Stop({ p, i }) {
         {now && <span className="here">You are here</span>}
       </motion.div>
       <motion.h3 className="stop-title" variants={rise}>
-        <Link href={`/work/${p.slug}`}>{p.title}</Link>
+        <Link href={`/work/${p.slug}`}>{tm(p.title)}</Link>
       </motion.h3>
       <motion.p className="stop-sub" variants={rise}>{p.subtitle}</motion.p>
       <motion.div className="stop-body" variants={rise}>
@@ -157,7 +158,7 @@ export default function Home() {
             <p className="next-dest">A full-time product role</p>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.32, type: 'spring', stiffness: 200, damping: 28 }}>
-            <p className="next-copy">I&rsquo;m the person between the business and the dev team who keeps the train on schedule. Currently owning <b>CognitMES</b> at Ranial Systems.</p>
+            <p className="next-copy">I&rsquo;m the person between the business and the dev team who keeps the train on schedule. Currently owning <b>CognitMES™</b> at Ranial Systems.</p>
             <a href="#line" className="ride">Ride the line <span aria-hidden="true">↓</span></a>
           </motion.div>
         </div>
@@ -270,7 +271,7 @@ export default function Home() {
         .sign-links { display:flex; gap:26px; }
         .sign-links a { color:#fff; text-decoration:none; font:800 15px var(--sans); padding:10px 0; }
         .sign-links a:hover { color:var(--yellow); }
-        .sign-bullet { position:absolute; display:grid; place-items:center; border-radius:50%; background:var(--purple); color:#fff; font-family:var(--sans); font-weight:800; transform-origin:0 0; line-height:1; }
+        .sign-bullet { position:absolute; display:grid; place-items:center; border-radius:50%; background:var(--me); color:#fff; font-family:var(--sans); font-weight:800; transform-origin:0 0; line-height:1; }
         .sign-name { position:absolute; margin:0; font-family:var(--sans); font-weight:900; line-height:.86; letter-spacing:-.035em; color:#fff; transform-origin:0 0; white-space:nowrap; }
         .sign-name a { color:inherit; text-decoration:none; }
         .sign-tags { position:absolute; display:flex; flex-wrap:wrap; gap:14px 30px; color:#fff; font:800 clamp(17px,1.7vw,24px) var(--sans); }

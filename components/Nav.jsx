@@ -66,7 +66,7 @@ export default function Nav() {
         <div style={{ background: '#0F0F0F', height: 64, position: 'relative', paddingLeft: 'clamp(20px,3.1vw,44px)', paddingRight: 'clamp(20px,3.1vw,44px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span style={{ position: 'absolute', left: 0, right: 0, top: 10, height: 2, background: '#fff', opacity: 0.9 }} />
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, color: '#fff', textDecoration: 'none' }} aria-label="Sherina Zheng, home">
-            <span style={{ width: 28, height: 28, borderRadius: '50%', background: '#B933AD', display: 'grid', placeItems: 'center', fontFamily: 'var(--font-inter)', fontWeight: 800, fontSize: 16 }}>S</span>
+            <span className="bul me-bul" role="img" aria-label="Sherina's cat" style={{ width: 30, height: 30 }} />
             <span style={{ fontFamily: 'var(--font-inter)', fontWeight: 900, fontSize: 20, letterSpacing: '-0.03em' }}>Sherina Zheng</span>
           </Link>
           <div className="hidden md:flex" style={{ gap: 26 }}>

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { tm } from '../../lib/tm'
 import { projects } from '../../lib/projects'
 import { Bullet } from '../../components/Station'
 import { ScrollHero, ExpandPanel } from '../../components/ScrollStory'
@@ -33,7 +34,7 @@ export default function WorkPage() {
                   <span className={`strip-dot ${i === 0 ? 'now' : ''}`} aria-hidden="true" />
                   <Link href={`/work/${p.slug}`} className="strip-card">
                     <span className="strip-meta"><Bullet letter={p.bullet} color={p.line} size="sm" />{p.year}</span>
-                    <span className="strip-title">{p.title}</span>
+                    <span className="strip-title">{tm(p.title)}</span>
                     <span className="strip-sub">{p.subtitle}</span>
                     <span className="strip-role">{p.role}</span>
                     {i === 0 && <span className="here">You are here</span>}
@@ -43,7 +44,7 @@ export default function WorkPage() {
               ))}
             </ol>
           </Reveal>
-          <p className="strip-note">Direction of travel: newest stop first. CognitMES is in progress; the others have shipped.</p>
+          <p className="strip-note">Direction of travel: newest stop first. CognitMES™ is in progress; the others have shipped.</p>
         </div>
       </section>
       </ExpandPanel>

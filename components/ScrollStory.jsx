@@ -1,4 +1,5 @@
 'use client'
+import { tm } from '../lib/tm'
 import { useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { Bullet } from './Station'
@@ -10,7 +11,7 @@ import { Bullet } from './Station'
 // scroll timeline snaps back to the first frame).
 const clamp = v => Math.min(1, Math.max(0, v))
 
-export function ScrollHero({ where, title, bullet, color = '#B933AD', lede, tags = [], breakAfter, footnote }) {
+export function ScrollHero({ where, title, bullet, color = 'var(--me)', lede, tags = [], breakAfter, footnote }) {
   const reduce = useReducedMotion()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
@@ -34,7 +35,7 @@ export function ScrollHero({ where, title, bullet, color = '#B933AD', lede, tags
         {where && <p className="ss-where">{where}</p>}
         <motion.div className="ss-title" style={{ scale: titleScale, opacity: titleOpacity, filter: titleBlur }}>
           {bullet && <Bullet letter={bullet} color={color} size="xl" />}
-          <h1>{title}</h1>
+          <h1>{tm(title)}</h1>
         </motion.div>
         <div className="ss-next">
           {lede && <motion.p className="ss-lede" style={{ opacity: ledeOpacity, y: ledeY }}>{lede}</motion.p>}
@@ -42,7 +43,7 @@ export function ScrollHero({ where, title, bullet, color = '#B933AD', lede, tags
           {tags.length > 0 && (
             <motion.div className="ss-tags" style={{ opacity: tagsOpacity, scale: tagsScale }}>
               {tags.map((t, i) => [
-                <span key={t.label}><Bullet letter={t.letter} color={t.color} text={t.text} size="md" />{t.label}</span>,
+                <span key={t.label}><Bullet letter={t.letter} color={t.color} text={t.text} size="md" />{tm(t.label)}</span>,
                 i + 1 === breakAfter && <i key="break" className="ss-break" aria-hidden="true" />,
               ])}
             </motion.div>

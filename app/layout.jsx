@@ -20,10 +20,10 @@ const inter = localFont({
 
 export const metadata = {
   title: 'Sherina Zheng — Product Owner',
-  description: 'Product Owner in New York. Currently owning CognitMES at Ranial Systems.',
+  description: 'Product Owner in New York. Currently owning CognitMES™ at Ranial Systems.',
   openGraph: {
     title: 'Sherina Zheng — Product Owner',
-    description: 'Product Owner in New York. Currently owning CognitMES at Ranial Systems.',
+    description: 'Product Owner in New York. Currently owning CognitMES™ at Ranial Systems.',
   },
 }
 

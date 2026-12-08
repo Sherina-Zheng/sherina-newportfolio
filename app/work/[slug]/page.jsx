@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { tm } from '../../../lib/tm'
 import { notFound } from 'next/navigation'
 import { projects } from '../../../lib/projects'
 import { Bullet } from '../../../components/Station'
@@ -62,7 +63,7 @@ export default async function CasePage({ params }) {
             <div className="brochure-head">
               <div>
                 <span className="label light">Artifact</span>
-                <h2 className="sec-title light">{p.brochure.title}</h2>
+                <h2 className="sec-title light">{tm(p.brochure.title)}</h2>
                 <p className="brochure-note">{p.brochure.note}</p>
               </div>
               <a href={p.brochure.pdf} className="ride" target="_blank" rel="noreferrer">Open the PDF ↗</a>
@@ -86,13 +87,13 @@ export default async function CasePage({ params }) {
           {prev ? (
             <Link href={`/work/${prev.slug}`} className="case-nav-link" style={{ '--c': prev.line }}>
               <span className="label light">← Previous stop</span>
-              <span className="case-nav-title"><Bullet letter={prev.bullet} color={prev.line} size="md" />{prev.title}</span>
+              <span className="case-nav-title"><Bullet letter={prev.bullet} color={prev.line} size="md" />{tm(prev.title)}</span>
             </Link>
           ) : <Link href="/work" className="case-nav-link" style={{ '--c': '#FCCC0A' }}><span className="label light">← Back to</span><span className="case-nav-title">Line map</span></Link>}
           {next ? (
             <Link href={`/work/${next.slug}`} className="case-nav-link right" style={{ '--c': next.line }}>
               <span className="label light">Next stop →</span>
-              <span className="case-nav-title">{next.title}<Bullet letter={next.bullet} color={next.line} size="md" /></span>
+              <span className="case-nav-title">{tm(next.title)}<Bullet letter={next.bullet} color={next.line} size="md" /></span>
             </Link>
           ) : <Link href="/work" className="case-nav-link right" style={{ '--c': '#FCCC0A' }}><span className="label light">End of the line →</span><span className="case-nav-title">Line map</span></Link>}
         </div>
