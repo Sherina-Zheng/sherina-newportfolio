@@ -226,7 +226,7 @@ export default function Home() {
             <button className="note-link" onClick={() => { setNoteState('idle'); setNoteOpen(true) }}>Or leave a note at the station</button>
           </div>
         </motion.div>
-        <p className="colophon">© {new Date().getFullYear()} Sherina Zheng · All rights reserved</p>
+        <p className="colophon">© {new Date().getFullYear()} Sherina Zheng · All rights reserved.</p>
       </section>
 
       {noteOpen && (

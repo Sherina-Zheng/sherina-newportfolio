@@ -22,10 +22,10 @@ export function ScrollHero({ where, title, bullet, color = '#B933AD', lede, tags
   const titleBlur = useTransform(p, [0.12, 0.4], reduce ? ['blur(0px)', 'blur(0px)'] : ['blur(0px)', 'blur(12px)'])
   const ledeOpacity = useTransform(p, [0.42, 0.62], still(0, 1))
   const ledeY = useTransform(p, [0.42, 0.62], still(60, 0))
-  const tagsOpacity = useTransform(p, [0.58, 0.8], still(0, 1))
-  const tagsScale = useTransform(p, [0.58, 0.85], still(0.8, 1))
-  const noteOpacity = useTransform(p, [0.76, 0.92], still(0, 1))
-  const noteY = useTransform(p, [0.76, 0.92], still(40, 0))
+  const tagsOpacity = useTransform(p, footnote ? [0.7, 0.88] : [0.58, 0.8], still(0, 1))
+  const tagsScale = useTransform(p, footnote ? [0.7, 0.92] : [0.58, 0.85], still(0.8, 1))
+  const noteOpacity = useTransform(p, [0.5, 0.68], still(0, 1))
+  const noteY = useTransform(p, [0.5, 0.68], still(40, 0))
   const cueOpacity = useTransform(p, [0, 0.12], [1, 0])
 
   return (
@@ -38,6 +38,7 @@ export function ScrollHero({ where, title, bullet, color = '#B933AD', lede, tags
         </motion.div>
         <div className="ss-next">
           {lede && <motion.p className="ss-lede" style={{ opacity: ledeOpacity, y: ledeY }}>{lede}</motion.p>}
+          {footnote && <motion.p className="ss-note" style={{ opacity: noteOpacity, y: noteY }}>{footnote}</motion.p>}
           {tags.length > 0 && (
             <motion.div className="ss-tags" style={{ opacity: tagsOpacity, scale: tagsScale }}>
               {tags.map((t, i) => [
@@ -46,7 +47,6 @@ export function ScrollHero({ where, title, bullet, color = '#B933AD', lede, tags
               ])}
             </motion.div>
           )}
-          {footnote && <motion.p className="ss-note" style={{ opacity: noteOpacity, y: noteY }}>{footnote}</motion.p>}
         </div>
         <motion.span className="ss-cue" style={{ opacity: cueOpacity }} aria-hidden="true">Scroll ↓</motion.span>
       </div>
