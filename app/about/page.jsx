@@ -9,7 +9,7 @@ export const metadata = { title: 'About — Sherina Zheng' }
 const skills = [
   { letter: 'P', color: '#EE352E', cat: 'Product',   items: 'Product strategy · Roadmapping · User stories · Sprint planning · Stakeholder management' },
   { letter: 'D', color: '#FF6319', text: '#fff', cat: 'Design',    items: 'UX research · UI design · Prototyping · Interaction design · Design systems' },
-  { letter: 'T', color: '#00933C', cat: 'Tools',     items: 'Notion · Jira · Figma · FigJam · Supabase' },
+  { letter: 'T', color: '#00933C', cat: 'Tools',     items: 'Notion · Jira · Figma · FigJam · Supabase · Premiere Pro · Claude Code' },
   { letter: 'A', color: '#0039A6', cat: 'Technical', items: 'Tableau · Power BI · SQL · React / Next.js · Python (basics) · A/B testing' },
   { letter: 'L', color: '#A7A9AC', cat: 'Languages', items: 'English · 中文 · 粵語' },
   { letter: 'H', color: '#6CBE45', cat: 'Hobbies',   items: 'Hiking · Swimming · Surfing · Tennis · Sci-fi movies · R&B · Jazz' },
