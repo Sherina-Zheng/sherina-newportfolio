@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { tm } from '../../../lib/tm'
+import Reveal from '../../../components/Reveal'
 import { notFound } from 'next/navigation'
 import { projects } from '../../../lib/projects'
 import { Bullet } from '../../../components/Station'
@@ -57,6 +58,31 @@ export default async function CasePage({ params }) {
       </section>
       </ExpandPanel>
 
+      {p.slides && (
+        <section id="slides" className="slides">
+          <div className="wrap">
+            <span className="label">Inside this stop</span>
+            <h2 className="sec-title">The work, slide by slide</h2>
+            <ol className="slide-list">
+              {p.slides.map((sl, n) => (
+                <Reveal as="li" key={sl.src} className="slide-item">
+                  <div className="slide-meta rv">
+                    <span className="bul bul-md" style={{ background: p.line }}>{n + 1}</span>
+                    <div>
+                      <h3 className="slide-title">{sl.title}</h3>
+                      <p className="slide-note">{sl.note}</p>
+                    </div>
+                  </div>
+                  <a className="slide-frame rv" style={{ '--i': 1 }} href={sl.src} target="_blank" rel="noreferrer" aria-label={`Open “${sl.title}” full size`}>
+                    <img src={sl.src} alt={sl.title} loading="lazy" width="2000" height="1125" />
+                  </a>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
       {p.brochure && (
         <section id="brochure" className="brochure">
           <div className="wrap">
@@ -101,6 +127,17 @@ export default async function CasePage({ params }) {
 
       <style>{`
         .case-body { padding: clamp(56px, 9vh, 104px) 0; }
+        .slides { padding: clamp(56px, 9vh, 104px) 0; border-top: 3px solid var(--ink); background-image: linear-gradient(rgba(15,15,15,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(15,15,15,.06) 1px, transparent 1px); background-size: 120px 60px; }
+        .slide-list { list-style: none; display: grid; gap: clamp(56px, 9vh, 96px); }
+        .slide-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .slide-title { font: 900 clamp(26px, 2.8vw, 42px)/1.05 var(--sans); letter-spacing: -.035em; }
+        .slide-note { font: 500 16px/1.4 var(--sans); color: #444; margin-top: 4px; }
+        .slide-frame { display: block; background: var(--black); padding: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.16); transition: transform .55s var(--spring), box-shadow .4s ease; }
+        .slide-frame img { display: block; width: 100%; height: auto; }
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+          .slide-frame:hover { transform: scale(1.02); box-shadow: 0 36px 80px rgba(0,0,0,.24); }
+          .slide-item:hover .slide-meta .bul { transform: scale(1.25) rotate(-10deg); }
+        }
         .case-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
         .case-lede { font: 500 clamp(22px, 2.2vw, 30px)/1.4 var(--sans); letter-spacing: -.015em; }
         .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
